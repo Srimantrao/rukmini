@@ -91,11 +91,7 @@ class _CategoryMasterState extends State<CategoryMaster> {
     return Fullscreen(
       isPadding: false,
       backGroundcolor: AppColor.backgroundColor,
-      appBar: appBar(
-        back: true,
-        centerTitle: true,
-        title: _buildHeaderTitle(),
-      ),
+      appBar: appBar(back: true, centerTitle: true, title: _buildHeaderTitle()),
       child: Obx(() {
         final bool isLoading = categoryController.isLoading.value;
         final rawList = categoryController.categoryList.toList();
@@ -158,7 +154,10 @@ class _CategoryMasterState extends State<CategoryMaster> {
                   LayoutBuilder(
                     builder: (context, constraints) {
                       if (constraints.maxWidth < 650) {
-                        return _buildCardView(pagedList, startIndex: startIndex);
+                        return _buildCardView(
+                          pagedList,
+                          startIndex: startIndex,
+                        );
                       }
                       return _buildTableView(pagedList, startIndex: startIndex);
                     },
@@ -183,12 +182,15 @@ class _CategoryMasterState extends State<CategoryMaster> {
           size: 22,
         ),
         const SizedBox(width: 8),
-        Text(
-          AppString.productCategoryMaster,
-          style: TextStyle(
-            color: AppColor.mainText,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+        Flexible(
+          child: Text(
+            AppString.productCategoryMaster,
+            style: TextStyle(
+              color: AppColor.mainText,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
@@ -217,10 +219,7 @@ class _CategoryMasterState extends State<CategoryMaster> {
                   ),
                   child: TextField(
                     controller: _searchController,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: AppColor.mainText,
-                    ),
+                    style: TextStyle(fontSize: 13, color: AppColor.mainText),
                     decoration: InputDecoration(
                       hintText: AppString.searchCategoryPlaceholder,
                       hintStyle: TextStyle(
@@ -420,19 +419,20 @@ class _CategoryMasterState extends State<CategoryMaster> {
         offset.dx + renderBox.size.width,
         0,
       ),
-      items: [
-        AppString.allCategories,
-        "Ring",
-        "Chain",
-        "Necklace",
-        "Bangle",
-        "Earring"
-      ].map((c) {
-        return PopupMenuItem<String>(
-          value: c,
-          child: Text(c, style: const TextStyle(fontSize: 13)),
-        );
-      }).toList(),
+      items:
+          [
+            AppString.allCategories,
+            "Ring",
+            "Chain",
+            "Necklace",
+            "Bangle",
+            "Earring",
+          ].map((c) {
+            return PopupMenuItem<String>(
+              value: c,
+              child: Text(c, style: const TextStyle(fontSize: 13)),
+            );
+          }).toList(),
     ).then((value) {
       if (value != null) {
         _selectedCategoryFilter.value = value;
@@ -496,8 +496,9 @@ class _CategoryMasterState extends State<CategoryMaster> {
               child: ConstrainedBox(
                 constraints: BoxConstraints(minWidth: constraints.maxWidth),
                 child: DataTable(
-                  headingRowColor:
-                      WidgetStateProperty.all(AppColor.dashboardGold),
+                  headingRowColor: WidgetStateProperty.all(
+                    AppColor.dashboardGold,
+                  ),
                   headingTextStyle: const TextStyle(
                     fontWeight: FontWeight.bold,
                     color: AppColor.white,
@@ -513,8 +514,10 @@ class _CategoryMasterState extends State<CategoryMaster> {
                         value: _selectAll.value,
                         activeColor: AppColor.white,
                         checkColor: AppColor.dashboardGold,
-                        side:
-                            const BorderSide(color: AppColor.white, width: 1.5),
+                        side: const BorderSide(
+                          color: AppColor.white,
+                          width: 1.5,
+                        ),
                         onChanged: (val) {
                           _selectAll.value = val ?? false;
                           if (_selectAll.value) {
@@ -659,11 +662,7 @@ class _CategoryMasterState extends State<CategoryMaster> {
       children: [
         Text(label),
         const SizedBox(width: 4),
-        const Icon(
-          AppIcon.unfoldMore,
-          size: 14,
-          color: AppColor.white,
-        ),
+        const Icon(AppIcon.unfoldMore, size: 14, color: AppColor.white),
       ],
     );
   }
@@ -825,11 +824,7 @@ class _CategoryMasterState extends State<CategoryMaster> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            AppIcon.checkCircle,
-            size: 12,
-            color: AppColor.greenTagText,
-          ),
+          Icon(AppIcon.checkCircle, size: 12, color: AppColor.greenTagText),
           SizedBox(width: 4),
           Text(
             "Active",
@@ -911,8 +906,10 @@ class _CategoryMasterState extends State<CategoryMaster> {
                 ),
                 const SizedBox(width: 6),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColor.dashboardGold,
                     borderRadius: BorderRadius.circular(6),
@@ -988,8 +985,10 @@ class _CategoryMasterState extends State<CategoryMaster> {
                   )
                   .toList(),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColor.cardBg,
                   borderRadius: BorderRadius.circular(8),
@@ -1007,11 +1006,7 @@ class _CategoryMasterState extends State<CategoryMaster> {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Icon(
-                      AppIcon.arrow_down,
-                      size: 16,
-                      color: AppColor.grey500,
-                    ),
+                    Icon(AppIcon.arrow_down, size: 16, color: AppColor.grey500),
                   ],
                 ),
               ),
@@ -1024,10 +1019,7 @@ class _CategoryMasterState extends State<CategoryMaster> {
 
   void _showAddEditDialog({CategoryData? item}) {
     if (item != null) {
-      categoryMasterUI.startEditing(
-        item.categoryId,
-        item.name,
-      );
+      categoryMasterUI.startEditing(item.categoryId, item.name);
     } else {
       categoryMasterUI.editingId.value = null;
       categoryMasterUI.categoryController.clear();
@@ -1062,7 +1054,11 @@ class _CategoryMasterState extends State<CategoryMaster> {
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: Icon(AppIcon.clearIcon, size: 20, color: AppColor.mainText),
+                    icon: Icon(
+                      AppIcon.clearIcon,
+                      size: 20,
+                      color: AppColor.mainText,
+                    ),
                     onPressed: () => Get.back(),
                   ),
                 ],
@@ -1123,7 +1119,9 @@ class _CategoryMasterState extends State<CategoryMaster> {
   Widget _shimmerLoading() {
     return Shimmer.fromColors(
       baseColor: AppColor.isDark ? AppColor.shimmerBaseDark : AppColor.grey300,
-      highlightColor: AppColor.isDark ? AppColor.shimmerHighlightDark : AppColor.white,
+      highlightColor: AppColor.isDark
+          ? AppColor.shimmerHighlightDark
+          : AppColor.white,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

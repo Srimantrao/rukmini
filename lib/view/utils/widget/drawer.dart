@@ -409,17 +409,17 @@ Widget _drawerItem({
       children: [
         Container(
           margin: EdgeInsets.symmetric(vertical: AppSize.p4),
-          child: Material(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(10),
-            clipBehavior: Clip.antiAlias,
-            child: Container(
-              decoration: border != null
-                  ? BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: border,
-                    )
-                  : null,
+          child: Container(
+            decoration: border != null
+                ? BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: border,
+                  )
+                : null,
+            child: Material(
+              color: bgColor,
+              borderRadius: BorderRadius.circular(10),
+              clipBehavior: Clip.antiAlias,
               child: ListTile(
                 onTap: onTap,
                 dense: true,

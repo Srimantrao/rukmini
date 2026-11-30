@@ -285,26 +285,29 @@ class LockerTranStaion extends StatelessWidget {
               itemBuilder: (context, index) {
                 final locker =
                     uiController.lockerTransController.lockerTransList[index];
-                return ListTile(
-                  title: Text(
-                    "${locker.lockerCode} (${locker.comName})",
-                    style: TextStyle(
-                      color: AppColor.mainText,
-                      fontSize: AppSize.size14,
-                      fontWeight: FontWeight.w500,
+                return Material(
+                  color: Colors.transparent,
+                  child: ListTile(
+                    title: Text(
+                      "${locker.lockerCode} (${locker.comName})",
+                      style: TextStyle(
+                        color: AppColor.mainText,
+                        fontSize: AppSize.size14,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                  subtitle: Text(
-                    "${AppString.totalAmt}: ${locker.totalAmt}",
-                    style: TextStyle(
-                      color: AppColor.subText,
-                      fontSize: AppSize.size12,
+                    subtitle: Text(
+                      "${AppString.totalAmt}: ${locker.totalAmt}",
+                      style: TextStyle(
+                        color: AppColor.subText,
+                        fontSize: AppSize.size12,
+                      ),
                     ),
+                    onTap: () {
+                      uiController.selectLocker(locker);
+                      Get.back();
+                    },
                   ),
-                  onTap: () {
-                    uiController.selectLocker(locker);
-                    Get.back();
-                  },
                 );
               },
             );

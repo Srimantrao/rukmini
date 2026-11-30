@@ -176,7 +176,7 @@ class ChangeTheLocker extends StatelessWidget {
       Container(
         height: Get.height * 0.4,
         decoration: BoxDecoration(
-          color: AppColor.fullScreenColor,
+          color: AppColor.cardBg,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(
@@ -185,20 +185,26 @@ class ChangeTheLocker extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Text(
                 AppString.selectLocker,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
+                  color: AppColor.mainText,
                 ),
               ),
             ),
-            const Divider(),
+            Divider(color: AppColor.border),
             Expanded(
               child: Obx(() {
                 if (uiController.lockerListController.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator(color: AppColor.dashboardGold));
                 }
                 if (uiController.lockerListController.lockerList.isEmpty) {
-                  return const Center(child: Text(AppString.noLockersAvailable));
+                  return Center(
+                    child: Text(
+                      AppString.noLockersAvailable,
+                      style: TextStyle(color: AppColor.subText),
+                    ),
+                  );
                 }
                 return ListView.builder(
                   itemCount:
@@ -206,16 +212,22 @@ class ChangeTheLocker extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final locker =
                         uiController.lockerListController.lockerList[index];
-                    return ListTile(
-                      title: Text(
-                        locker.lockerCode ?? "N/A",
-                        style: const TextStyle(fontSize: 16),
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        title: Text(
+                          locker.lockerCode ?? "N/A",
+                          style: TextStyle(fontSize: 16, color: AppColor.mainText, fontWeight: FontWeight.w500),
+                        ),
+                        subtitle: Text(
+                          locker.comName ?? "",
+                          style: TextStyle(color: AppColor.subText),
+                        ),
+                        onTap: () {
+                          uiController.selectLocker(locker);
+                          Get.back();
+                        },
                       ),
-                      subtitle: Text(locker.comName ?? ""),
-                      onTap: () {
-                        uiController.selectLocker(locker);
-                        Get.back();
-                      },
                     );
                   },
                 );

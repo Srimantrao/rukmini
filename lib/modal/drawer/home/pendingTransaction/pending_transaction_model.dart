@@ -14,15 +14,40 @@ class PendingTransactionModel {
   });
 
   PendingTransactionModel.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    search = json['Search'];
-    totalCount = json['TotalCount'];
-    message = json['message'];
-    if (json['data'] != null) {
+    final statusVal = json['status'] ?? json['Status'];
+    if (statusVal is bool) {
+      status = statusVal;
+    } else if (statusVal is String) {
+      status = statusVal.toLowerCase() == 'true' || statusVal == '1';
+    } else if (statusVal is num) {
+      status = statusVal == 1;
+    } else {
+      status = null;
+    }
+
+    search = (json['Search'] ?? json['search'])?.toString();
+
+    final totalVal = json['TotalCount'] ?? json['totalCount'];
+    if (totalVal is int) {
+      totalCount = totalVal;
+    } else if (totalVal is num) {
+      totalCount = totalVal.toInt();
+    } else if (totalVal is String) {
+      totalCount = int.tryParse(totalVal);
+    } else {
+      totalCount = null;
+    }
+
+    message = (json['message'] ?? json['Message'])?.toString();
+
+    final dataList = json['data'] ?? json['Data'];
+    if (dataList != null && dataList is List) {
       data = <PendingTransactionData>[];
-      json['data'].forEach((v) {
-        data!.add(PendingTransactionData.fromJson(v));
-      });
+      for (var v in dataList) {
+        if (v is Map<String, dynamic>) {
+          data!.add(PendingTransactionData.fromJson(v));
+        }
+      }
     }
   }
 
@@ -83,25 +108,60 @@ class PendingTransactionData {
   });
 
   PendingTransactionData.fromJson(Map<String, dynamic> json) {
-    uniqueId = json['UniqueId'];
-    productCnt = json['ProductCnt'];
-    girviId = json['GirviId'];
-    givenAmt = json['GivenAmt'];
-    dueDate = json['DueDate'];
-    paidAmount = json['PaidAmount'];
-    paidInterestAmt = json['PaidInterestAmt'];
-    tranDate = json['TranDate'];
-    tillDate = json['TillDate'];
-    girviDate = json['GirviDate'];
-    givenMonth = json['GivenMonth'];
-    interest = json['Interest'];
-    month = json['Month'];
-    balance = json['Balance'];
-    custName = json['CustName'];
-    isStartingCarry = json['IsStartingCarry'];
-    tillInterest = json['TillInterest'];
-    monthInterset = json['MonthInterset'];
-    tillMonth = json['TillMonth'];
+    uniqueId = (json['UniqueId'] ?? json['uniqueId'])?.toString();
+    productCnt = (json['ProductCnt'] ?? json['productCnt'])?.toString();
+    girviId = (json['GirviId'] ?? json['girviId'])?.toString();
+    givenAmt = (json['GivenAmt'] ?? json['givenAmt'])?.toString();
+    dueDate = (json['DueDate'] ?? json['dueDate'])?.toString();
+    paidAmount = (json['PaidAmount'] ?? json['paidAmount'])?.toString();
+    paidInterestAmt = (json['PaidInterestAmt'] ?? json['paidInterestAmt'])?.toString();
+    tranDate = (json['TranDate'] ?? json['tranDate'])?.toString();
+    tillDate = (json['TillDate'] ?? json['tillDate'])?.toString();
+    girviDate = (json['GirviDate'] ?? json['girviDate'])?.toString();
+    givenMonth = (json['GivenMonth'] ?? json['givenMonth'])?.toString();
+    interest = (json['Interest'] ?? json['interest'])?.toString();
+    month = (json['Month'] ?? json['month'])?.toString();
+
+    final bal = json['Balance'] ?? json['balance'];
+    if (bal is num) {
+      balance = bal;
+    } else if (bal is String) {
+      balance = num.tryParse(bal);
+    } else {
+      balance = null;
+    }
+
+    custName = (json['CustName'] ?? json['custName'])?.toString();
+    isStartingCarry = (json['IsStartingCarry'] ?? json['isStartingCarry'])?.toString();
+
+    final tillInt = json['TillInterest'] ?? json['tillInterest'];
+    if (tillInt is num) {
+      tillInterest = tillInt;
+    } else if (tillInt is String) {
+      tillInterest = num.tryParse(tillInt);
+    } else {
+      tillInterest = null;
+    }
+
+    final monthInt = json['MonthInterset'] ?? json['monthInterset'] ?? json['MonthInterest'] ?? json['monthInterest'];
+    if (monthInt is num) {
+      monthInterset = monthInt;
+    } else if (monthInt is String) {
+      monthInterset = num.tryParse(monthInt);
+    } else {
+      monthInterset = null;
+    }
+
+    final tillM = json['TillMonth'] ?? json['tillMonth'];
+    if (tillM is int) {
+      tillMonth = tillM;
+    } else if (tillM is num) {
+      tillMonth = tillM.toInt();
+    } else if (tillM is String) {
+      tillMonth = int.tryParse(tillM);
+    } else {
+      tillMonth = null;
+    }
   }
 
   Map<String, dynamic> toJson() {

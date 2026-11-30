@@ -904,7 +904,7 @@ class _GiriviDetailState extends State<GiriviDetail> {
           return Container(
             height: AppSize.height * 0.8,
             decoration: BoxDecoration(
-              color: AppColor.white,
+              color: AppColor.cardBg,
               borderRadius: BorderRadius.vertical(
                 top: Radius.circular(AppSize.p20),
               ),
@@ -925,8 +925,10 @@ class _GiriviDetailState extends State<GiriviDetail> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: AppSize.p16),
                   child: TextField(
+                    style: TextStyle(color: AppColor.mainText),
                     decoration: InputDecoration(
                       hintText: AppString.search,
+                      hintStyle: TextStyle(color: AppColor.subText),
                       prefixIcon: const Icon(
                         AppIcon.searchIcon,
                         color: AppColor.goldColor,
@@ -935,6 +937,12 @@ class _GiriviDetailState extends State<GiriviDetail> {
                         borderRadius: BorderRadius.circular(AppSize.p12),
                         borderSide: BorderSide(
                           color: AppColor.goldColor.withOpacity(0.3),
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppSize.p12),
+                        borderSide: BorderSide(
+                          color: AppColor.border,
                         ),
                       ),
                       focusedBorder: OutlineInputBorder(
@@ -961,7 +969,12 @@ class _GiriviDetailState extends State<GiriviDetail> {
                       );
                     }
                     if (giriviListController.giriviList.isEmpty) {
-                      return Center(child: Text(AppString.noDataFound));
+                      return Center(
+                        child: Text(
+                          AppString.noDataFound,
+                          style: TextStyle(color: AppColor.subText),
+                        ),
+                      );
                     }
 
                     giriviListController.giriviList.sort(
@@ -988,12 +1001,33 @@ Widget listCustomerDetail(giriviListController, giriviDetailController) {
   return ListView.separated(
     itemCount: giriviListController.giriviList.length,
     separatorBuilder: (context, index) {
-      return Divider(color: AppColor.goldColor.withOpacity(0.1), height: 1);
+      return Divider(color: AppColor.border, height: 1);
     },
     itemBuilder: (context, index) {
       final item = giriviListController.giriviList[index];
-      return ListTile(
-        title: GestureDetector(
+      return Material(
+        color: Colors.transparent,
+        child: ListTile(
+          title: Text(
+            item.custName ?? "",
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: AppSize.commonText,
+              color: AppColor.mainText,
+            ),
+          ),
+          subtitle: Text(
+            "ID: ${item.uniqueId ?? ""} | Amt: ${item.givenAmt ?? "0"}",
+            style: TextStyle(
+              fontSize: AppSize.smallText,
+              color: AppColor.subText,
+            ),
+          ),
+          trailing: Icon(
+            AppIcon.rightArrow,
+            color: AppColor.goldColor,
+            size: AppSize.p20,
+          ),
           onTap: () {
             Get.back();
             giriviDetailController.currentGirviId.value = item.girviId ?? '';
@@ -1001,29 +1035,7 @@ Widget listCustomerDetail(giriviListController, giriviDetailController) {
               girviId: giriviDetailController.currentGirviId.value,
             );
           },
-          child: Text(
-            item.custName ?? "",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: AppSize.commonText,
-            ),
-          ),
         ),
-        subtitle: Text(
-          "ID: ${item.uniqueId ?? ""} | Amt: ${item.givenAmt ?? "0"}",
-          style: TextStyle(fontSize: AppSize.smallText),
-        ),
-        trailing: Icon(
-          AppIcon.rightArrow,
-          color: AppColor.goldColor,
-          size: AppSize.p20,
-        ),
-        onTap: () {
-          giriviDetailController.currentGirviId.value = item.girviId ?? '';
-          CallApi.callGiriviDetail(
-            girviId: giriviDetailController.currentGirviId.value,
-          );
-        },
       );
     },
   );

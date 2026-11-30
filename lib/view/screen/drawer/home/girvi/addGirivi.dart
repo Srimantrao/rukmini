@@ -697,7 +697,7 @@ class _AddgiriviState extends State<Addgirivi> {
       Container(
         height: AppSize.height * 0.8,
         decoration: BoxDecoration(
-          color: AppColor.white,
+          color: AppColor.cardBg,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSize.p20),
           ),
@@ -709,19 +709,31 @@ class _AddgiriviState extends State<Addgirivi> {
               child: Text(
                 AppString.selectCustomer,
                 style: TextStyle(
-                  fontSize: AppSize.p12,
+                  fontSize: AppSize.size18,
                   fontWeight: FontWeight.bold,
+                  color: AppColor.mainText,
                 ),
               ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSize.p16),
               child: TextField(
+                style: TextStyle(color: AppColor.mainText),
                 decoration: InputDecoration(
                   hintText: AppString.search,
-                  prefixIcon: const Icon(AppIcon.searchIcon),
+                  hintStyle: TextStyle(color: AppColor.subText),
+                  prefixIcon: Icon(AppIcon.searchIcon, color: AppColor.dashboardGold),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(AppSize.p10),
+                    borderSide: BorderSide(color: AppColor.border),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(AppSize.p10),
+                    borderSide: BorderSide(color: AppColor.border),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(AppSize.p10),
+                    borderSide: const BorderSide(color: AppColor.dashboardGold),
                   ),
                 ),
                 onChanged: (val) => addGiriviUI.custListController.custList(
@@ -730,31 +742,47 @@ class _AddgiriviState extends State<Addgirivi> {
                 ),
               ),
             ),
+            SizedBox(height: AppSize.p8),
             Expanded(
               child: Obx(() {
                 if (addGiriviUI.custListController.isLoading.value) {
-                  return Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator(color: AppColor.dashboardGold));
                 }
                 if (addGiriviUI.custListController.customers.isEmpty) {
-                  return Center(child: Text(AppString.noCustomersAvailable));
+                  return Center(
+                    child: Text(
+                      AppString.noCustomersAvailable,
+                      style: TextStyle(color: AppColor.subText),
+                    ),
+                  );
                 }
                 return ListView.builder(
                   itemCount: addGiriviUI.custListController.customers.length,
                   itemBuilder: (context, index) {
                     final customer =
                         addGiriviUI.custListController.customers[index];
-                    return ListTile(
-                      leading: CircleAvatar(
-                        backgroundImage: customer.imagePath != null
-                            ? NetworkImage(customer.imagePath!)
-                            : null,
-                        child: customer.imagePath == null
-                            ? const Icon(AppIcon.person)
-                            : null,
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundColor: AppColor.dashboardGold.withOpacity(0.15),
+                          backgroundImage: customer.imagePath != null
+                              ? NetworkImage(customer.imagePath!)
+                              : null,
+                          child: customer.imagePath == null
+                              ? Icon(AppIcon.person, color: AppColor.dashboardGold)
+                              : null,
+                        ),
+                        title: Text(
+                          customer.name ?? "",
+                          style: TextStyle(color: AppColor.mainText, fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: Text(
+                          customer.custCode ?? "",
+                          style: TextStyle(color: AppColor.subText),
+                        ),
+                        onTap: () => customerVoid(addGiriviUI, customer),
                       ),
-                      title: Text(customer.name ?? ""),
-                      subtitle: Text(customer.custCode ?? ""),
-                      onTap: () => customerVoid(addGiriviUI, customer),
                     );
                   },
                 );

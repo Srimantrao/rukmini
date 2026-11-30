@@ -1637,121 +1637,124 @@ class _ProductInLockerState extends State<ProductInLocker> {
     int totalPages,
   ) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: AppColor.tableDivider)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Previous / Page Numbers / Next
-          Row(
-            children: [
-              IconButton(
-                icon: const Icon(AppIcon.chevronLeft, size: 20),
-                onPressed: _currentPage > 1
-                    ? () => setState(() => _currentPage--)
-                    : null,
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColor.tableBg,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    side: BorderSide(color: AppColor.tableBorder),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Previous / Page Numbers / Next
+            Row(
+              children: [
+                IconButton(
+                  icon: const Icon(AppIcon.chevronLeft, size: 20),
+                  onPressed: _currentPage > 1
+                      ? () => setState(() => _currentPage--)
+                      : null,
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColor.tableBg,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: BorderSide(color: AppColor.tableBorder),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
+                const SizedBox(width: 8),
 
-              ...List.generate(totalPages > 5 ? 5 : totalPages, (index) {
-                final pageNum = index + 1;
-                final isCurrent = pageNum == _currentPage;
+                ...List.generate(totalPages > 5 ? 5 : totalPages, (index) {
+                  final pageNum = index + 1;
+                  final isCurrent = pageNum == _currentPage;
 
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: InkWell(
-                    onTap: () => setState(() => _currentPage = pageNum),
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: InkWell(
+                      onTap: () => setState(() => _currentPage = pageNum),
+                      borderRadius: BorderRadius.circular(8),
+                      child: Container(
+                        width: 34,
+                        height: 34,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: isCurrent
+                              ? AppColor.goldColor
+                              : AppColor.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          "$pageNum",
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: isCurrent
+                                ? FontWeight.bold
+                                : FontWeight.w500,
+                            color: isCurrent
+                                ? AppColor.white
+                                : AppColor.textMedium,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+
+                if (totalPages > 5) ...[
+                  Text(
+                    "...",
+                    style: TextStyle(color: AppColor.textLight),
+                  ),
+                  InkWell(
+                    onTap: () => setState(() => _currentPage = totalPages),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
                       width: 34,
                       height: 34,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: isCurrent
+                        color: _currentPage == totalPages
                             ? AppColor.goldColor
                             : AppColor.transparent,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        "$pageNum",
+                        "$totalPages",
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: isCurrent
+                          fontWeight: _currentPage == totalPages
                               ? FontWeight.bold
                               : FontWeight.w500,
-                          color: isCurrent
+                          color: _currentPage == totalPages
                               ? AppColor.white
                               : AppColor.textMedium,
                         ),
                       ),
                     ),
                   ),
-                );
-              }),
+                ],
 
-              if (totalPages > 5) ...[
-                Text(
-                  "...",
-                  style: TextStyle(color: AppColor.textLight),
-                ),
-                InkWell(
-                  onTap: () => setState(() => _currentPage = totalPages),
-                  borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: _currentPage == totalPages
-                          ? AppColor.goldColor
-                          : AppColor.transparent,
+                const SizedBox(width: 8),
+
+                IconButton(
+                  icon: const Icon(AppIcon.chevronRightRounded, size: 20),
+                  onPressed: _currentPage < totalPages
+                      ? () => setState(() => _currentPage++)
+                      : null,
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColor.tableBg,
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      "$totalPages",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: _currentPage == totalPages
-                            ? FontWeight.bold
-                            : FontWeight.w500,
-                        color: _currentPage == totalPages
-                            ? AppColor.white
-                            : AppColor.textMedium,
-                      ),
+                      side: BorderSide(color: AppColor.tableBorder),
                     ),
                   ),
                 ),
               ],
+            ),
+            const SizedBox(width: 16),
 
-              const SizedBox(width: 8),
-
-              IconButton(
-                icon: const Icon(AppIcon.chevronRightRounded, size: 20),
-                onPressed: _currentPage < totalPages
-                    ? () => setState(() => _currentPage++)
-                    : null,
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColor.tableBg,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    side: BorderSide(color: AppColor.tableBorder),
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          // Items Per Page Selector
-          Container(
+            // Items Per Page Selector
+            Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
             decoration: BoxDecoration(
               color: AppColor.tableBg,
@@ -1789,6 +1792,7 @@ class _ProductInLockerState extends State<ProductInLocker> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

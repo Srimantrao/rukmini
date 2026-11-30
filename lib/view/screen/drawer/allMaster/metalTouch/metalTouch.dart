@@ -169,12 +169,15 @@ class _MetalTouchState extends State<MetalTouch> {
       children: [
         const Icon(AppIcon.balance, color: AppColor.dashboardGold, size: 22),
         const SizedBox(width: 8),
-        Text(
-          AppString.metalTouchMaster,
-          style: TextStyle(
-            color: AppColor.mainText,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+        Flexible(
+          child: Text(
+            AppString.metalTouchMaster,
+            style: TextStyle(
+              color: AppColor.mainText,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],

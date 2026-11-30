@@ -562,7 +562,7 @@ class _AddProductState extends State<AddProduct> {
       Container(
         height: AppSize.height * 0.7,
         decoration: BoxDecoration(
-          color: AppColor.white,
+          color: AppColor.cardBg,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSize.p20),
           ),
@@ -576,32 +576,39 @@ class _AddProductState extends State<AddProduct> {
                 style: TextStyle(
                   fontSize: AppSize.headingText,
                   fontWeight: FontWeight.bold,
+                  color: AppColor.mainText,
                 ),
               ),
             ),
-            const Divider(),
+            Divider(color: AppColor.border),
             Expanded(
               child: Obx(() {
                 if (lockerListController.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator(color: AppColor.dashboardGold));
                 }
                 if (lockerListController.lockerList.isEmpty) {
-                  return const Center(
-                    child: Text(AppString.noLockersAvailable),
+                  return Center(
+                    child: Text(
+                      AppString.noLockersAvailable,
+                      style: TextStyle(color: AppColor.subText),
+                    ),
                   );
                 }
                 return ListView.builder(
                   itemCount: lockerListController.lockerList.length,
                   itemBuilder: (context, index) {
                     final locker = lockerListController.lockerList[index];
-                    return ListTile(
-                      title: Text(locker.lockerCode ?? ""),
-                      subtitle: Text(locker.comName ?? ""),
-                      onTap: () {
-                        addProductUI.selectedLocker.value =
-                            locker.lockerCode ?? "";
-                        Get.back();
-                      },
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        title: Text(locker.lockerCode ?? "", style: TextStyle(color: AppColor.mainText, fontWeight: FontWeight.w500)),
+                        subtitle: Text(locker.comName ?? "", style: TextStyle(color: AppColor.subText)),
+                        onTap: () {
+                          addProductUI.selectedLocker.value =
+                              locker.lockerCode ?? "";
+                          Get.back();
+                        },
+                      ),
                     );
                   },
                 );
@@ -618,7 +625,7 @@ class _AddProductState extends State<AddProduct> {
       Container(
         height: AppSize.height * 0.7,
         decoration: BoxDecoration(
-          color: AppColor.white,
+          color: AppColor.cardBg,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSize.p20),
           ),
@@ -632,32 +639,39 @@ class _AddProductState extends State<AddProduct> {
                 style: TextStyle(
                   fontSize: AppSize.headingText,
                   fontWeight: FontWeight.bold,
+                  color: AppColor.mainText,
                 ),
               ),
             ),
-            const Divider(),
+            Divider(color: AppColor.border),
             Expanded(
               child: Obx(() {
                 if (categoryController.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator(color: AppColor.dashboardGold));
                 }
                 if (categoryController.categoryList.isEmpty) {
-                  return const Center(
-                    child: Text(AppString.noCategoriesFound),
+                  return Center(
+                    child: Text(
+                      AppString.noCategoriesFound,
+                      style: TextStyle(color: AppColor.subText),
+                    ),
                   );
                 }
                 return ListView.builder(
                   itemCount: categoryController.categoryList.length,
                   itemBuilder: (context, index) {
                     final category = categoryController.categoryList[index];
-                    return ListTile(
-                      title: Text(category.name ?? ""),
-                      onTap: () {
-                        addProductUI.selectedCategory.value = category.name ?? "";
-                        addProductUI.selectedCategoryId.value =
-                            category.categoryId ?? "";
-                        Get.back();
-                      },
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        title: Text(category.name ?? "", style: TextStyle(color: AppColor.mainText, fontWeight: FontWeight.w500)),
+                        onTap: () {
+                          addProductUI.selectedCategory.value = category.name ?? "";
+                          addProductUI.selectedCategoryId.value =
+                              category.categoryId ?? "";
+                          Get.back();
+                        },
+                      ),
                     );
                   },
                 );
@@ -707,7 +721,7 @@ class _AddProductState extends State<AddProduct> {
       Container(
         height: AppSize.height * 0.7,
         decoration: BoxDecoration(
-          color: AppColor.white,
+          color: AppColor.cardBg,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSize.p20),
           ),
@@ -721,34 +735,44 @@ class _AddProductState extends State<AddProduct> {
                 style: TextStyle(
                   fontSize: AppSize.headingText,
                   fontWeight: FontWeight.bold,
+                  color: AppColor.mainText,
                 ),
               ),
             ),
-            const Divider(),
+            Divider(color: AppColor.border),
             Expanded(
               child: Obx(() {
                 if (metalController.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator(color: AppColor.dashboardGold));
                 }
                 if (metalController.metalList.isEmpty) {
-                  return const Center(child: Text(AppString.noMetalDataFound));
+                  return Center(
+                    child: Text(
+                      AppString.noMetalDataFound,
+                      style: TextStyle(color: AppColor.subText),
+                    ),
+                  );
                 }
                 return ListView.builder(
                   itemCount: metalController.metalList.length,
                   itemBuilder: (context, index) {
                     final metal = metalController.metalList[index];
-                    return ListTile(
-                      title: Text("${metal.karat} ${AppString.karat}"),
-                      subtitle: Text(
-                        "${AppString.goldContent}: ${metal.goldContent}%",
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        title: Text("${metal.karat} ${AppString.karat}", style: TextStyle(color: AppColor.mainText, fontWeight: FontWeight.w500)),
+                        subtitle: Text(
+                          "${AppString.goldContent}: ${metal.goldContent}%",
+                          style: TextStyle(color: AppColor.subText),
+                        ),
+                        onTap: () {
+                          addProductUI.selectedMetalTouch.value =
+                              "${metal.karat}K";
+                          addProductUI.selectedMetalTouchId.value =
+                              metal.metalId ?? "";
+                          Get.back();
+                        },
                       ),
-                      onTap: () {
-                        addProductUI.selectedMetalTouch.value =
-                            "${metal.karat}K";
-                        addProductUI.selectedMetalTouchId.value =
-                            metal.metalId ?? "";
-                        Get.back();
-                      },
                     );
                   },
                 );
@@ -765,7 +789,7 @@ class _AddProductState extends State<AddProduct> {
       Container(
         height: AppSize.height * 0.4,
         decoration: BoxDecoration(
-          color: AppColor.white,
+          color: AppColor.cardBg,
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSize.p20),
           ),
@@ -779,35 +803,42 @@ class _AddProductState extends State<AddProduct> {
                 style: TextStyle(
                   fontSize: AppSize.headingText,
                   fontWeight: FontWeight.bold,
+                  color: AppColor.mainText,
                 ),
               ),
             ),
-            const Divider(),
+            Divider(color: AppColor.border),
             Expanded(
               child: Obx(() {
                 if (productTypeController.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Center(child: CircularProgressIndicator(color: AppColor.dashboardGold));
                 }
                 if (productTypeController.productTypeList.isEmpty) {
-                  return const Center(
-                    child: Text(AppString.noProductTypeFound),
+                  return Center(
+                    child: Text(
+                      AppString.noProductTypeFound,
+                      style: TextStyle(color: AppColor.subText),
+                    ),
                   );
                 }
                 return ListView.builder(
                   itemCount: productTypeController.productTypeList.length,
                   itemBuilder: (context, index) {
                     final type = productTypeController.productTypeList[index];
-                    return ListTile(
-                      title: Text(type.name ?? ""),
-                      subtitle: Text("${AppString.rate}: ${type.rate}"),
-                      onTap: () {
-                        addProductUI.selectedMetal.value = type.name ?? "";
-                        addProductUI.selectedProductTypeId.value =
-                            type.productTypeId ?? "";
-                        addProductUI.todaysRateController.text =
-                            type.rate ?? "";
-                        Get.back();
-                      },
+                    return Material(
+                      color: Colors.transparent,
+                      child: ListTile(
+                        title: Text(type.name ?? "", style: TextStyle(color: AppColor.mainText, fontWeight: FontWeight.w500)),
+                        subtitle: Text("${AppString.rate}: ${type.rate}", style: TextStyle(color: AppColor.subText)),
+                        onTap: () {
+                          addProductUI.selectedMetal.value = type.name ?? "";
+                          addProductUI.selectedProductTypeId.value =
+                              type.productTypeId ?? "";
+                          addProductUI.todaysRateController.text =
+                              type.rate ?? "";
+                          Get.back();
+                        },
+                      ),
                     );
                   },
                 );

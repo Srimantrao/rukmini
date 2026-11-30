@@ -767,35 +767,46 @@ class _CustDetailState extends State<CustDetail> {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Text(
-                          p.phone ?? "-",
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: AppColor.mainText,
+                        Expanded(
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  p.phone ?? "-",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColor.mainText,
+                                  ),
+                                ),
+                              ),
+                              if (p.isDefault == "1") ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColor.goldTagBg,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    AppString.defaultLabel,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColor.goldTagText,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        if (p.isDefault == "1")
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColor.goldTagBg,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Text(
-                              AppString.defaultLabel,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: AppColor.goldTagText,
-                              ),
-                            ),
-                          ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         OutlinedButton.icon(
                           onPressed: () {},
                           icon: const Icon(
@@ -818,7 +829,7 @@ class _CustDetailState extends State<CustDetail> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
+                              horizontal: 8,
                               vertical: 4,
                             ),
                             minimumSize: Size.zero,
@@ -1039,12 +1050,16 @@ class _CustDetailState extends State<CustDetail> {
                       Icon(icon1, size: 15, color: AppColor.dashboardGold),
                       const SizedBox(width: 6),
                     ],
-                    Text(
-                      label1,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColor.subText,
-                        fontWeight: FontWeight.w500,
+                    Expanded(
+                      child: Text(
+                        label1,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColor.subText,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],
@@ -1053,12 +1068,16 @@ class _CustDetailState extends State<CustDetail> {
                 value1Widget ??
                     Row(
                       children: [
-                        Text(
-                          value1 ?? "-",
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: AppColor.mainText,
+                        Flexible(
+                          child: Text(
+                            value1 ?? "-",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: AppColor.mainText,
+                            ),
                           ),
                         ),
                         if (isCopyable1 &&
@@ -1097,12 +1116,16 @@ class _CustDetailState extends State<CustDetail> {
                         Icon(icon2, size: 15, color: AppColor.dashboardGold),
                         const SizedBox(width: 6),
                       ],
-                      Text(
-                        label2,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColor.subText,
-                          fontWeight: FontWeight.w500,
+                      Expanded(
+                        child: Text(
+                          label2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColor.subText,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ],
@@ -1111,6 +1134,8 @@ class _CustDetailState extends State<CustDetail> {
                   value2Widget ??
                       Text(
                         value2 ?? "-",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,

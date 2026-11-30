@@ -183,12 +183,15 @@ class _CustomerTypeMasterState extends State<CustomerTypeMaster> {
           size: 22,
         ),
         const SizedBox(width: 8),
-        Text(
-          AppString.customerTypeMaster,
-          style: TextStyle(
-            color: AppColor.mainText,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+        Flexible(
+          child: Text(
+            AppString.customerTypeMaster,
+            style: TextStyle(
+              color: AppColor.mainText,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],

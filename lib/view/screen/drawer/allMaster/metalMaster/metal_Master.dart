@@ -201,12 +201,15 @@ class _MetalMasterState extends State<MetalMaster> {
           size: 22,
         ),
         const SizedBox(width: 8),
-        Text(
-          AppString.metalMaster,
-          style: TextStyle(
-            color: AppColor.mainText,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+        Flexible(
+          child: Text(
+            AppString.metalMaster,
+            style: TextStyle(
+              color: AppColor.mainText,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
@@ -925,27 +928,32 @@ class _MetalMasterState extends State<MetalMaster> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Rate (₹)",
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColor.subText,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Rate (₹)",
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColor.subText,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        item.rate ?? "0.00",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: AppColor.mainText,
+                        const SizedBox(height: 2),
+                        Text(
+                          item.rate ?? "0.00",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: AppColor.mainText,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -967,6 +975,7 @@ class _MetalMasterState extends State<MetalMaster> {
                       ),
                     ],
                   ),
+                  const SizedBox(width: 8),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

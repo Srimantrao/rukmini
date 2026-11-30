@@ -179,12 +179,15 @@ class _LockerCodeMasterState extends State<LockerCodeMaster> {
           size: 22,
         ),
         const SizedBox(width: 8),
-        Text(
-          AppString.lockerCodeMaster,
-          style: TextStyle(
-            color: AppColor.mainText,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+        Flexible(
+          child: Text(
+            AppString.lockerCodeMaster,
+            style: TextStyle(
+              color: AppColor.mainText,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
@@ -788,12 +791,16 @@ class _LockerCodeMasterState extends State<LockerCodeMaster> {
                       children: [
                         Row(
                           children: [
-                            Text(
-                              item.lockerCode ?? "-",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                                color: AppColor.mainText,
+                            Flexible(
+                              child: Text(
+                                item.lockerCode ?? "-",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: AppColor.mainText,
+                                ),
                               ),
                             ),
                             if (item.isDefault == "1") ...[
@@ -837,27 +844,32 @@ class _LockerCodeMasterState extends State<LockerCodeMaster> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Contact Person",
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: AppColor.subText,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Contact Person",
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColor.subText,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        item.personName ?? "-",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.mainText,
+                        const SizedBox(height: 2),
+                        Text(
+                          item.personName ?? "-",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.mainText,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -879,6 +891,7 @@ class _LockerCodeMasterState extends State<LockerCodeMaster> {
                       ),
                     ],
                   ),
+                  const SizedBox(width: 8),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

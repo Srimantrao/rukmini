@@ -173,12 +173,15 @@ class _YearMasterState extends State<YearMaster> {
           size: 22,
         ),
         const SizedBox(width: 8),
-        Text(
-          AppString.yearMaster,
-          style: TextStyle(
-            color: AppColor.mainText,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+        Flexible(
+          child: Text(
+            AppString.yearMaster,
+            style: TextStyle(
+              color: AppColor.mainText,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
@@ -756,12 +759,16 @@ class _YearMasterState extends State<YearMaster> {
                       children: [
                         Row(
                           children: [
-                            Text(
-                              item.title ?? AppString.noName,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                                color: AppColor.mainText,
+                            Flexible(
+                              child: Text(
+                                item.title ?? AppString.noName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: AppColor.mainText,
+                                ),
                               ),
                             ),
                             if (item.isCurrent == "1") ...[
@@ -798,8 +805,13 @@ class _YearMasterState extends State<YearMaster> {
                       ],
                     ),
                   ),
+                ],
+              ),
+              Divider(height: 16, color: AppColor.border),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
                   _buildStatusBadge("Active"),
-                  const SizedBox(width: 8),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -817,7 +829,7 @@ class _YearMasterState extends State<YearMaster> {
                           arguments: item,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 10),
                       IconButton(
                         icon: Icon(
                           AppIcon.editOutline,
@@ -832,7 +844,7 @@ class _YearMasterState extends State<YearMaster> {
                           arguments: item,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 10),
                       IconButton(
                         icon: const Icon(
                           AppIcon.deleteIcon,

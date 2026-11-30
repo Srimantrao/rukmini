@@ -98,7 +98,16 @@ class _DueGirviState extends State<DueGirvi> {
           return _buildShimmerLoading();
         }
         if (pendingTransactionController.pendingTransactionList.isEmpty) {
-          return const Center(child: Text(AppString.noDataFound));
+          return Center(
+            child: Text(
+              AppString.noDataFound,
+              style: TextStyle(
+                color: AppColor.subText,
+                fontSize: AppSize.size15,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          );
         }
 
         final list = pendingTransactionController.pendingTransactionList;
@@ -117,7 +126,7 @@ class _DueGirviState extends State<DueGirvi> {
                 crossAxisCount: AppSize.isDesktop ? 3 : 2,
                 crossAxisSpacing: AppSize.p16,
                 mainAxisSpacing: AppSize.p16,
-                mainAxisExtent: 115,
+                mainAxisExtent: 120,
               ),
               itemCount: list.length +
                   (pendingTransactionController.isLoadMore.value ? 1 : 0),
@@ -125,9 +134,13 @@ class _DueGirviState extends State<DueGirvi> {
                 if (index < list.length) {
                   return _buildCard(list[index], isGrid: true);
                 } else {
-                  return const Padding(
-                    padding: EdgeInsets.all(8.0),
-                    child: Center(child: CircularProgressIndicator()),
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: CircularProgressIndicator(
+                        color: AppColor.dashboardGold,
+                      ),
+                    ),
                   );
                 }
               },
@@ -143,17 +156,22 @@ class _DueGirviState extends State<DueGirvi> {
           ),
           child: ListView.separated(
             controller: _scrollController,
+            padding: EdgeInsets.all(AppSize.p12),
             itemCount: list.length +
                 (pendingTransactionController.isLoadMore.value ? 1 : 0),
             separatorBuilder: (context, index) =>
-                const Divider(height: 1, color: AppColor.boderSideColor),
+                const SizedBox(height: 10),
             itemBuilder: (context, index) {
               if (index < list.length) {
                 return _buildCard(list[index], isGrid: false);
               } else {
-                return const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Center(child: CircularProgressIndicator()),
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: CircularProgressIndicator(
+                      color: AppColor.dashboardGold,
+                    ),
+                  ),
                 );
               }
             },
@@ -165,11 +183,11 @@ class _DueGirviState extends State<DueGirvi> {
 
   Widget _buildLegendBar() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppSize.p16, vertical: AppSize.p8),
+      padding: EdgeInsets.symmetric(horizontal: AppSize.p16, vertical: AppSize.p10),
       decoration: BoxDecoration(
-        color: AppColor.fullScreenColor,
+        color: AppColor.cardBg,
         border: Border(
-          bottom: BorderSide(color: AppColor.boderSideColor.shade300),
+          bottom: BorderSide(color: AppColor.border),
         ),
       ),
       child: Row(
@@ -210,8 +228,8 @@ class _DueGirviState extends State<DueGirvi> {
             child: Text(
               AppString.clear,
               style: TextStyle(
-                color: AppColor.activeColor,
-                fontWeight: FontWeight.w500,
+                color: AppColor.dashboardGold,
+                fontWeight: FontWeight.w600,
                 fontSize: AppSize.size12,
               ),
             ),
@@ -231,7 +249,7 @@ class _DueGirviState extends State<DueGirvi> {
             height: AppSize.size14,
             decoration: BoxDecoration(
               color: color,
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: BorderRadius.circular(3),
             ),
           ),
           SizedBox(width: AppSize.p8),
@@ -239,7 +257,8 @@ class _DueGirviState extends State<DueGirvi> {
             label,
             style: TextStyle(
               fontSize: AppSize.size14,
-              color: AppColor.dark.withOpacity(0.8),
+              color: AppColor.mainText,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],
@@ -256,76 +275,95 @@ class _DueGirviState extends State<DueGirvi> {
     }
 
     return Container(
-      padding: const EdgeInsets.all(12),
-      margin: isGrid ? EdgeInsets.zero : EdgeInsets.zero,
       decoration: BoxDecoration(
-        color: AppColor.whiteOrang,
-        borderRadius: isGrid ? BorderRadius.circular(12) : null,
-        border: isGrid
-            ? Border(left: BorderSide(color: indicatorColor, width: 5))
-            : Border(left: BorderSide(color: indicatorColor, width: 5)),
-        boxShadow: isGrid
-            ? [
-                BoxShadow(
-                  color: AppColor.black.withOpacity(0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ]
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  data.custName ?? "null",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: AppSize.p16 * 1.025, // 0.041
-                    color: AppColor.dark.withOpacity(0.8),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              Text(
-                data.uniqueId ?? "",
-                style: TextStyle(
-                  color: AppColor.activeColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: AppSize.size15,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: AppSize.p10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildDetailItem(
-                AppIcon.date,
-                data.girviDate ?? "01 JAN 1970",
-              ),
-              _buildDetailItem(AppIcon.calendar, data.dueDate ?? "22 JUL 2026"),
-            ],
-          ),
-          SizedBox(height: AppSize.p8 * 0.75),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildDetailItem(AppIcon.rupee, data.givenAmt ?? "0.00"),
-              _buildDetailItem(
-                AppIcon.wallet,
-                data.balance?.toString() ?? "0",
-              ),
-            ],
+        color: AppColor.cardBg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColor.border),
+        boxShadow: [
+          BoxShadow(
+            color: AppColor.black.withOpacity(AppColor.isDark ? 0.3 : 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
         ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 5,
+                color: indicatorColor,
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              data.custName ?? "null",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: AppSize.p16 * 1.025,
+                                color: AppColor.mainText,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Text(
+                            data.uniqueId ?? "",
+                            style: TextStyle(
+                              color: AppColor.dashboardGold,
+                              fontWeight: FontWeight.bold,
+                              fontSize: AppSize.size15,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: AppSize.p10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildDetailItem(
+                            AppIcon.date,
+                            data.girviDate ?? "01 JAN 1970",
+                          ),
+                          _buildDetailItem(
+                            AppIcon.calendar,
+                            data.dueDate ?? "22 JUL 2026",
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: AppSize.p8 * 0.75),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildDetailItem(
+                            AppIcon.rupee,
+                            data.givenAmt ?? "0.00",
+                          ),
+                          _buildDetailItem(
+                            AppIcon.wallet,
+                            data.balance?.toString() ?? "0",
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -339,7 +377,7 @@ class _DueGirviState extends State<DueGirvi> {
         Text(
           value,
           style: TextStyle(
-            color: AppColor.dark,
+            color: AppColor.mainText,
             fontSize: AppSize.size14,
             fontFamily: 'Poppins',
           ),
@@ -350,15 +388,23 @@ class _DueGirviState extends State<DueGirvi> {
 
   Widget _buildShimmerLoading() {
     return Shimmer.fromColors(
-      baseColor: AppColor.baseColor!,
-      highlightColor: AppColor.highlightColor!,
+      baseColor: AppColor.isDark
+          ? AppColor.shimmerBaseDark
+          : AppColor.baseColor,
+      highlightColor: AppColor.isDark
+          ? AppColor.shimmerHighlightDark
+          : AppColor.highlightColor,
       child: ListView.builder(
         itemCount: 8,
+        padding: EdgeInsets.all(AppSize.p12),
         itemBuilder: (context, index) {
           return Container(
             height: 100,
-            margin: const EdgeInsets.symmetric(vertical: 2),
-            color: AppColor.fullScreenColor,
+            margin: const EdgeInsets.symmetric(vertical: 5),
+            decoration: BoxDecoration(
+              color: AppColor.cardBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
           );
         },
       ),

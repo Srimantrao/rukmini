@@ -138,22 +138,22 @@ class _AllMasterState extends State<AllMaster> {
 
                         return Container(
                           margin: const EdgeInsets.only(bottom: 8),
-                          child: Material(
-                            color: isSelected
-                                ? AppColor.goldColor.withOpacity(0.12)
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
-                            clipBehavior: Clip.antiAlias,
-                            child: Container(
-                              decoration: isSelected
-                                  ? BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(
-                                        color: AppColor.goldColor,
-                                        width: 1,
-                                      ),
-                                    )
-                                  : null,
+                          child: Container(
+                            decoration: isSelected
+                                ? BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: AppColor.goldColor,
+                                      width: 1,
+                                    ),
+                                  )
+                                : null,
+                            child: Material(
+                              color: isSelected
+                                  ? AppColor.goldColor.withOpacity(0.12)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              clipBehavior: Clip.antiAlias,
                               child: ListTile(
                             dense: true,
                             contentPadding: const EdgeInsets.symmetric(
