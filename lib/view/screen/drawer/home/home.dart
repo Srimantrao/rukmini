@@ -491,7 +491,11 @@ class _HomeState extends State<Home> {
                         color: AppColor.mainText,
                       ),
                     ),
-                    Icon(AppIcon.arrowDown, size: AppSize.p16, color: AppColor.mainText),
+                    Icon(
+                      AppIcon.arrowDown,
+                      size: AppSize.p16,
+                      color: AppColor.mainText,
+                    ),
                   ],
                 ),
               ),
@@ -993,8 +997,12 @@ class _HomeState extends State<Home> {
 
   Widget loadingWait() {
     return Shimmer.fromColors(
-      baseColor: AppColor.isDark ? AppColor.shimmerBaseDark : AppColor.baseColor,
-      highlightColor: AppColor.isDark ? AppColor.shimmerHighlightDark : AppColor.highlightColor,
+      baseColor: AppColor.isDark
+          ? AppColor.shimmerBaseDark
+          : AppColor.baseColor,
+      highlightColor: AppColor.isDark
+          ? AppColor.shimmerHighlightDark
+          : AppColor.highlightColor,
       child: SingleChildScrollView(
         padding: EdgeInsets.all(AppSize.p16),
         child: Column(
