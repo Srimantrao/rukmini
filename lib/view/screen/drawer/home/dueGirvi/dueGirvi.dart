@@ -128,7 +128,8 @@ class _DueGirviState extends State<DueGirvi> {
                 mainAxisSpacing: AppSize.p16,
                 mainAxisExtent: 120,
               ),
-              itemCount: list.length +
+              itemCount:
+                  list.length +
                   (pendingTransactionController.isLoadMore.value ? 1 : 0),
               itemBuilder: (context, index) {
                 if (index < list.length) {
@@ -157,10 +158,10 @@ class _DueGirviState extends State<DueGirvi> {
           child: ListView.separated(
             controller: _scrollController,
             padding: EdgeInsets.all(AppSize.p12),
-            itemCount: list.length +
+            itemCount:
+                list.length +
                 (pendingTransactionController.isLoadMore.value ? 1 : 0),
-            separatorBuilder: (context, index) =>
-                const SizedBox(height: 10),
+            separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               if (index < list.length) {
                 return _buildCard(list[index], isGrid: false);
@@ -183,12 +184,13 @@ class _DueGirviState extends State<DueGirvi> {
 
   Widget _buildLegendBar() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppSize.p16, vertical: AppSize.p10),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSize.p16,
+        vertical: AppSize.p10,
+      ),
       decoration: BoxDecoration(
         color: AppColor.cardBg,
-        border: Border(
-          bottom: BorderSide(color: AppColor.border),
-        ),
+        border: Border(bottom: BorderSide(color: AppColor.border)),
       ),
       child: Row(
         children: [
@@ -293,10 +295,7 @@ class _DueGirviState extends State<DueGirvi> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                width: 5,
-                color: indicatorColor,
-              ),
+              Container(width: 5, color: indicatorColor),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
