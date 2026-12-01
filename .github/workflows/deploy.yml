@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-      - master
-      - changeUI
   workflow_dispatch:
 
 permissions:

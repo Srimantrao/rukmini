@@ -20,9 +20,7 @@ import 'view/utils/http_overrides.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (kIsWeb) {
-    usePathUrlStrategy();
-  } else {
+  if (!kIsWeb) {
     setHttpOverrides();
   }
 
